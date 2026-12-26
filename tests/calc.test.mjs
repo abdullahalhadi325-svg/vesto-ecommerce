@@ -1,0 +1,27 @@
+import assert from "node:assert";
+import {cartTotals,deliveryFee,canAdd,decrementStock,validBdPhone,totalStock,revenueByDay} from "../src/lib/calc.js";
+const P=[{id:"a",price:1000,compareAt:1400,stock:{S:2,M:5,L:0,XL:3,XXL:1},sold:10},
+         {id:"b",price:2500,compareAt:2500,stock:{S:1,M:1,L:1,XL:1,XXL:1},sold:2}];
+let t=cartTotals([{pid:"a",size:"M",qty:2}],P,null,"Dhaka");
+assert.equal(t.subtotal,2000); assert.equal(t.delivery,60); assert.equal(t.total,2060);
+t=cartTotals([{pid:"a",size:"M",qty:2}],P,{code:"VESTO10",type:"percent",value:10,active:true},"Chattogram");
+assert.equal(t.discount,200); assert.equal(t.delivery,120); assert.equal(t.total,1920);
+t=cartTotals([{pid:"b",size:"M",qty:1},{pid:"a",size:"S",qty:1}],P,null,"Sylhet");
+assert.equal(t.delivery,0,"free >=3000"); assert.equal(t.total,3500);
+t=cartTotals([{pid:"a",size:"M",qty:1}],P,{code:"FREESHIP",type:"freeship",value:0,active:true},"Sylhet");
+assert.equal(t.delivery,0); assert.equal(t.total,1000);
+t=cartTotals([{pid:"a",size:"M",qty:1}],P,{code:"X",type:"percent",value:50,active:false},"Dhaka");
+assert.equal(t.discount,0,"inactive coupon ignored");
+assert.equal(deliveryFee("Dhaka",2999),60); assert.equal(deliveryFee("Khulna",2999),120);
+assert.equal(deliveryFee("Khulna",3000),0); assert.equal(deliveryFee("Dhaka",0),0);
+assert.equal(canAdd(P[0],"M",5,1),false); assert.equal(canAdd(P[0],"M",4,1),true);
+assert.equal(canAdd(P[0],"L",0,1),false,"out of stock size blocked");
+const after=decrementStock(P,[{pid:"a",size:"M",qty:2},{pid:"a",size:"S",qty:1}]);
+assert.equal(after[0].stock.M,3); assert.equal(after[0].stock.S,1); assert.equal(after[0].sold,13);
+assert.equal(totalStock(P[0]),11);
+assert.ok(validBdPhone("01712345678")); assert.ok(validBdPhone("01812-345678"));
+assert.ok(!validBdPhone("01212345678")); assert.ok(!validBdPhone("017123"));
+const today=new Date().toISOString();
+const rev=revenueByDay([{date:today,total:500,status:"Placed"},{date:today,total:300,status:"Cancelled"}],7);
+assert.equal(rev[6].total,500);
+console.log("All 11 calc test groups passed");

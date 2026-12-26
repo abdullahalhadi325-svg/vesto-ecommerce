@@ -1,0 +1,46 @@
+const st=(s,m,l,xl,xxl)=>({S:s,M:m,L:l,XL:xl,XXL:xxl});
+export const CATEGORIES=["Panjabi","Shirts","Polo","T-Shirts","Winter","Blazer"];
+export const DISTRICTS=["Dhaka","Chattogram","Khulna","Rajshahi","Sylhet","Barishal","Rangpur","Mymensingh","Cumilla","Narayanganj","Gazipur","Cox's Bazar"];
+export function seed(){
+  const products=[
+    {id:"p1",name:"Rajshahi Burgundy Panjabi",bn:"বার্গান্ডি পাঞ্জাবি",cat:"Panjabi",price:2450,compareAt:3200,img:"/img/panjabi-burgundy.webp",colors:["Burgundy","Maroon"],colorHex:"#6E1423",stock:st(4,9,12,6,0),sold:148,rating:4.9,created:18,tag:"Best seller",desc:"Cotton-silk panjabi with embroidered collar and cuff. Breathable festive fit, tailored for Bangladeshi weather."},
+    {id:"p2",name:"Heritage Brown Panjabi",bn:"ব্রাউন পাঞ্জাবি",cat:"Panjabi",price:2150,compareAt:2750,img:"/img/panjabi-brown.webp",colors:["Brown","Tan"],colorHex:"#8A5A33",stock:st(3,7,8,5,2),sold:96,rating:4.8,created:15,tag:"",desc:"Soft cotton panjabi with woven neck detailing. Easy all-day comfort with a clean formal fall."},
+    {id:"p3",name:"River Blue Panjabi",bn:"নীল পাঞ্জাবি",cat:"Panjabi",price:1950,compareAt:2500,img:"/img/panjabi-blue.webp",colors:["Blue","Navy"],colorHex:"#2E4A6B",stock:st(5,10,9,4,3),sold:121,rating:4.8,created:12,tag:"New",desc:"Lightweight blue panjabi for Jummah and evening wear. Pre-washed so colour stays true."},
+    {id:"p4",name:"Mustard Festive Panjabi",bn:"সরিষা পাঞ্জাবি",cat:"Panjabi",price:2250,compareAt:2900,img:"/img/panjabi-mustard.webp",colors:["Mustard","Yellow"],colorHex:"#D9A514",stock:st(2,6,7,3,1),sold:74,rating:4.7,created:9,tag:"",desc:"Warm mustard panjabi with contrast buttons. Festive colour, sober cut."},
+    {id:"p5",name:"Oxford White Formal Shirt",bn:"সাদা ফরমাল শার্ট",cat:"Shirts",price:1650,compareAt:2100,img:"/img/shirt-white.webp",colors:["White"],colorHex:"#F2EFE9",stock:st(6,14,16,9,4),sold:203,rating:4.9,created:17,tag:"Best seller",desc:"Wrinkle-resistant oxford cotton, slim collar, reinforced stitching for office every day."},
+    {id:"p6",name:"Sky Blue Casual Shirt",bn:"স্কাই ব্লু শার্ট",cat:"Shirts",price:1450,compareAt:1850,img:"/img/shirt-sky.webp",colors:["Sky Blue","Blue"],colorHex:"#7FA8C9",stock:st(4,11,10,6,2),sold:132,rating:4.7,created:11,tag:"",desc:"Airy sky-blue shirt that works tucked or open. Soft hand-feel, no iron stress."},
+    {id:"p7",name:"Boardroom Shirt & Tie Set",bn:"শার্ট ও টাই সেট",cat:"Shirts",price:1890,compareAt:2400,img:"/img/shirt-tie.webp",colors:["White","Grey"],colorHex:"#D8D5CE",stock:st(3,8,9,5,0),sold:58,rating:4.6,created:7,tag:"",desc:"Crisp formal shirt with matching tie. Interview and meeting ready out of the packet."},
+    {id:"p8",name:"Cream Knit Polo",bn:"ক্রিম পোলো",cat:"Polo",price:1350,compareAt:1750,img:"/img/polo-cream.webp",colors:["Cream","Beige"],colorHex:"#E7DCC4",stock:st(5,12,11,7,3),sold:167,rating:4.8,created:16,tag:"Best seller",desc:"Knitted collar polo in warm cream. Smart enough for dinner, soft enough for all day."},
+    {id:"p9",name:"Crimson Sport Polo",bn:"লাল পোলো",cat:"Polo",price:1250,compareAt:1600,img:"/img/polo-red.webp",colors:["Red","Crimson"],colorHex:"#B01E28",stock:st(4,9,8,6,2),sold:88,rating:4.6,created:8,tag:"",desc:"Pique cotton polo with breathable weave. Colourfast red that survives weekly wash."},
+    {id:"p10",name:"Ivory Classic Polo",bn:"আইভরি পোলো",cat:"Polo",price:1290,compareAt:1650,img:"/img/polo-white.webp",colors:["Ivory","White"],colorHex:"#EFE9DC",stock:st(6,13,12,8,4),sold:141,rating:4.8,created:14,tag:"",desc:"The everyday ivory polo. Ribbed collar keeps shape, fabric stays cool in Dhaka heat."},
+    {id:"p11",name:"Essential White Tee",bn:"সাদা টি-শার্ট",cat:"T-Shirts",price:650,compareAt:850,img:"/img/tee-white.webp",colors:["White"],colorHex:"#F5F3EE",stock:st(10,22,24,15,8),sold:312,rating:4.7,created:13,tag:"Best seller",desc:"220 GSM heavy cotton tee. No see-through, no collar sag after wash."},
+    {id:"p12",name:"Midnight Black Tee",bn:"কালো টি-শার্ট",cat:"T-Shirts",price:690,compareAt:890,img:"/img/tee-black.webp",colors:["Black"],colorHex:"#1C1A18",stock:st(9,20,21,14,7),sold:286,rating:4.8,created:13,tag:"",desc:"Deep black heavyweight tee with a clean crew neck. Pairs with everything you own."},
+    {id:"p13",name:"Charcoal Everyday Tee",bn:"চারকোল টি-শার্ট",cat:"T-Shirts",price:620,compareAt:790,img:"/img/tee-grey.webp",colors:["Charcoal","Grey"],colorHex:"#4A4A4C",stock:st(8,18,17,11,5),sold:174,rating:4.6,created:6,tag:"New",desc:"Charcoal tee in combed cotton. Slightly relaxed fit for daily wear."},
+    {id:"p14",name:"Cloud Grey Hoodie",bn:"গ্রে হুডি",cat:"Winter",price:1750,compareAt:2300,img:"/img/hoodie-grey.webp",colors:["Grey"],colorHex:"#9A9A98",stock:st(3,8,9,5,2),sold:93,rating:4.8,created:10,tag:"",desc:"Brushed fleece hoodie, double-lined hood, kangaroo pocket. Winter mornings sorted."},
+    {id:"p15",name:"Sand Beige Hoodie",bn:"বেইজ হুডি",cat:"Winter",price:1850,compareAt:2400,img:"/img/hoodie-beige.webp",colors:["Beige","Sand"],colorHex:"#D8C3A5",stock:st(2,7,8,4,1),sold:81,rating:4.9,created:10,tag:"New",desc:"Premium sand hoodie with tonal drawstrings and ribbed cuffs that hold shape."},
+    {id:"p16",name:"Ivory Tailored Blazer",bn:"আইভরি ব্লেজার",cat:"Blazer",price:4950,compareAt:6500,img:"/img/blazer-beige.webp",colors:["Ivory","Beige"],colorHex:"#E4D8BE",stock:st(1,4,5,3,1),sold:37,rating:5.0,created:19,tag:"Premium",desc:"Half-canvas tailored blazer in ivory. Wedding, reception and boardroom in one piece."},
+    {id:"p17",name:"Cream Cable Sweater",bn:"ক্রিম সোয়েটার",cat:"Winter",price:2150,compareAt:2750,img:"/img/sweater-cream.webp",colors:["Cream"],colorHex:"#E9DFC9",stock:st(3,6,7,4,2),sold:64,rating:4.8,created:5,tag:"",desc:"Cable-knit cream sweater, soft against skin, warm without bulk."},
+    {id:"p18",name:"Rust Knit Sweater",bn:"রাস্ট সোয়েটার",cat:"Winter",price:2050,compareAt:2600,img:"/img/sweater-brown.webp",colors:["Rust","Brown"],colorHex:"#B45F2D",stock:st(2,5,6,3,0),sold:49,rating:4.7,created:4,tag:"",desc:"Rust-orange knit with ribbed hem. The winter colour that photographs beautifully."},
+  ];
+  const day=(n,h=12)=>{const d=new Date();d.setDate(d.getDate()-n);d.setHours(h,15,0,0);return d.toISOString();};
+  const orders=[
+    {id:"VST-1042",date:day(0,10),name:"Ariful Islam",phone:"01712345678",district:"Dhaka",address:"House 12, Road 5, Mirpur",payment:"COD",status:"Placed",items:[{pid:"p1",name:"Rajshahi Burgundy Panjabi",size:"L",qty:1,price:2450}],subtotal:2450,discount:245,delivery:60,total:2265,coupon:"VESTO10"},
+    {id:"VST-1041",date:day(0,9),name:"Tanvir Hasan",phone:"01823456789",district:"Chattogram",address:"Agrabad, Chattogram",payment:"bKash",status:"Confirmed",items:[{pid:"p11",name:"Essential White Tee",size:"M",qty:2,price:650},{pid:"p12",name:"Midnight Black Tee",size:"M",qty:1,price:690}],subtotal:1990,discount:0,delivery:120,total:2110,coupon:""},
+    {id:"VST-1040",date:day(1),name:"Mehedi Rabbi",phone:"01934567890",district:"Dhaka",address:"Uttara Sector 11",payment:"COD",status:"Shipped",items:[{pid:"p5",name:"Oxford White Formal Shirt",size:"L",qty:2,price:1650}],subtotal:3300,discount:0,delivery:0,total:3300,coupon:""},
+    {id:"VST-1039",date:day(2),name:"Sakib Chowdhury",phone:"01645678901",district:"Sylhet",address:"Zindabazar, Sylhet",payment:"Nagad",status:"Delivered",items:[{pid:"p8",name:"Cream Knit Polo",size:"M",qty:1,price:1350}],subtotal:1350,discount:135,delivery:120,total:1335,coupon:"VESTO10"},
+    {id:"VST-1038",date:day(3),name:"Rahim Uddin",phone:"01556789012",district:"Khulna",address:"Sonadanga, Khulna",payment:"COD",status:"Delivered",items:[{pid:"p16",name:"Ivory Tailored Blazer",size:"L",qty:1,price:4950}],subtotal:4950,discount:0,delivery:0,total:4950,coupon:""},
+    {id:"VST-1037",date:day(4),name:"Fahim Ahmed",phone:"01767890123",district:"Dhaka",address:"Banani, Dhaka",payment:"bKash",status:"Delivered",items:[{pid:"p14",name:"Cloud Grey Hoodie",size:"XL",qty:1,price:1750},{pid:"p13",name:"Charcoal Everyday Tee",size:"L",qty:1,price:620}],subtotal:2370,discount:0,delivery:60,total:2430,coupon:""},
+    {id:"VST-1036",date:day(5),name:"Naimul Hoque",phone:"01878901234",district:"Rajshahi",address:"Shaheb Bazar, Rajshahi",payment:"COD",status:"Delivered",items:[{pid:"p3",name:"River Blue Panjabi",size:"M",qty:1,price:1950}],subtotal:1950,discount:0,delivery:120,total:2070,coupon:""},
+    {id:"VST-1035",date:day(6),name:"Imran Kabir",phone:"01989012345",district:"Dhaka",address:"Mohammadpur, Dhaka",payment:"COD",status:"Delivered",items:[{pid:"p10",name:"Ivory Classic Polo",size:"L",qty:2,price:1290}],subtotal:2580,discount:258,delivery:60,total:2382,coupon:"VESTO10"},
+  ];
+  return {
+    products, orders,
+    coupons:[
+      {code:"VESTO10",type:"percent",value:10,active:true,label:"10% off everything"},
+      {code:"FREESHIP",type:"freeship",value:0,active:true,label:"Free delivery, any district"},
+      {code:"EID500",type:"flat",value:500,active:false,label:"৳500 off (paused)"},
+    ],
+    banner:{headline:"Winter Edit — up to 24% off",sub:"Use code VESTO10 for extra 10% off. Free delivery over ৳3,000.",coupon:"VESTO10"},
+    cart:[], wishlist:["p1","p16"], lang:"en", tour:[false,false,false,false,false],
+  };
+}
